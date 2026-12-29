@@ -561,6 +561,9 @@ textarea {
 }
 
 
+/* Shared geometry for every homepage popup close action. */
+:root { --homepage-popup-close-bottom: max(20px, env(safe-area-inset-bottom)); }
+
 /* Every public popup uses the popup panel as the close action's containing block. */
 .find-experience-modal,
 .booking-code-modal,
@@ -597,7 +600,7 @@ textarea {
   z-index: 20 !important;
   top: auto !important;
   right: auto !important;
-  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  bottom: var(--homepage-popup-close-bottom) !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
   width: min(calc(100% - 48px), 520px) !important;
@@ -622,7 +625,7 @@ textarea {
   position: absolute !important;
   top: auto !important;
   right: auto !important;
-  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  bottom: var(--homepage-popup-close-bottom) !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
   width: min(calc(100% - 48px), 520px) !important;
