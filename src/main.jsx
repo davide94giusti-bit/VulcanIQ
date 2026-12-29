@@ -3071,7 +3071,6 @@ function GiftCardPage({ lang, siteContent, onClose }) {
             <span className="kicker">Gift Card</span>
             <h1 id="giftCardFlowTitle">{lang === 'it' ? 'Regala un’esperienza sull’Etna' : 'Gift a Mount Etna experience'}</h1>
           </div>
-          <button className="modal-close-button homepage-popup-close" type="button" onClick={attemptClose}>{text(lang, 'close')}</button>
         </header>
 
         {!started ? (
@@ -3119,6 +3118,7 @@ function GiftCardPage({ lang, siteContent, onClose }) {
             </footer>
           </main>
         )}
+        <button className="modal-close-button homepage-popup-close gift-card-bottom-close" type="button" onClick={attemptClose}>{text(lang, 'close')}</button>
       </section>
     </div>
   ), document.body);

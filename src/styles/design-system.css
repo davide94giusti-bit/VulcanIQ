@@ -615,3 +615,16 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .homepage-popup-close { transition: none !important; }
 }
+
+
+/* Gift Card: close control is a direct child of the dialog, anchored to its bottom edge. */
+.gift-card-flow-modal > .gift-card-bottom-close {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(calc(100% - 48px), 520px) !important;
+  min-height: 56px !important;
+}
