@@ -151,13 +151,36 @@ body {
 }
 
 .admin-main {
+  --admin-body-text-size: var(--type-md);
+  --admin-control-text-size: 0.9375rem;
+  --admin-label-text-size: var(--type-sm);
+  --admin-helper-text-size: 0.8125rem;
+  --admin-table-text-size: 0.875rem;
   font-size: var(--admin-body-text-size);
   line-height: 1.5;
+}
+
+.admin-main :where(.button, .admin-panel button, .admin-card button, .request-card button, .notifications-card button, input, select, textarea) {
+  font-size: var(--admin-control-text-size);
 }
 
 .admin-main :where(.admin-panel, .admin-card, .request-card, .availability-block-card, .notifications-card) {
   font-size: var(--admin-body-text-size);
   line-height: 1.5;
+}
+
+/* Native buttons without a component class still inherit the common action baseline.
+   Card-like selectors keep their intrinsic dimensions through their more specific rules. */
+:where(button:not(.date-button):not(.public-date-button):not(.admin-date-button)) {
+  box-sizing: border-box;
+  min-height: var(--button-height);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.booking-code-submit {
+  min-height: var(--button-height-prominent);
 }
 
 /* Action buttons: 44px standard, 40px compact, 48px prominent. */
