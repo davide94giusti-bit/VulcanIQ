@@ -1,0 +1,459 @@
+/*
+ * VulcanIQ shared design system
+ * Consolidates common typography, spacing, controls and motion without
+ * changing the established brand palette or page structure.
+ */
+
+:root {
+  /* Typography */
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --type-xs: 0.75rem;
+  --type-sm: 0.875rem;
+  --type-md: 1rem;
+  --type-lg: 1.125rem;
+  --type-xl: 1.25rem;
+  --type-2xl: 1.5rem;
+
+  /* 4px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 56px;
+  --space-12: 64px;
+
+  /* Shared component geometry */
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+  --control-height: 48px;
+  --button-height: 44px;
+  --button-height-compact: 40px;
+  --button-height-prominent: 48px;
+
+  /* Motion */
+  --motion-fast: 160ms;
+  --motion-duration: 200ms;
+  --motion-slow: 280ms;
+  --motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  /* Admin type scale */
+  --admin-body-text-size: var(--type-md);
+  --admin-control-text-size: 0.9375rem;
+  --admin-label-text-size: var(--type-sm);
+  --admin-helper-text-size: 0.8125rem;
+  --admin-table-text-size: 0.875rem;
+}
+
+/* One font stack across public, booking, review and admin surfaces. */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+body {
+  font-size: var(--type-md);
+  line-height: 1.55;
+  font-synthesis: none;
+}
+
+:where(h1, h2, h3, h4, h5, h6),
+.finance-collapsible-panel > summary.finance-collapsible-summary strong,
+.analytics-panel h2 {
+  font-family: var(--font-display);
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+/* Shared page rhythm. Content-specific layouts retain their own grid logic. */
+.section {
+  padding-block: clamp(52px, 7vw, 88px);
+}
+
+.compact-section {
+  padding-block: clamp(36px, 5vw, 60px);
+}
+
+.container {
+  width: min(100% - 36px, var(--max));
+}
+
+.section-header {
+  margin-bottom: clamp(var(--space-5), 3vw, var(--space-7));
+}
+
+.hero-ctas,
+.cta-row,
+.contact-actions,
+.inspector-actions,
+.admin-header-actions,
+.modal-actions,
+.request-actions,
+.admin-login-actions,
+.backup-header-actions,
+.backup-schedule-actions {
+  gap: var(--space-3);
+}
+
+.admin-summary-grid,
+.admin-form,
+.admin-form-grid,
+.form-two-cols {
+  gap: var(--space-3);
+}
+
+.admin-filter-bar {
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+/* A consistent card family, with the existing palette and shadows retained. */
+.experience-card,
+.calendar-card,
+.questionnaire-card,
+.result-card,
+.content-card,
+.team-card,
+.contact-form,
+.summary-card,
+.admin-panel,
+.request-card,
+.availability-block-card,
+.admin-login-card,
+.admin-modal,
+.analytics-health-panel,
+.analytics-canonical-section {
+  border-radius: var(--radius-card);
+}
+
+.final-panel,
+.backup-panel,
+.weekly-report-panel {
+  border-radius: var(--radius-panel);
+}
+
+.summary-card {
+  padding: var(--space-5);
+}
+
+.admin-main {
+  --admin-body-text-size: var(--type-md);
+  --admin-control-text-size: 0.9375rem;
+  --admin-label-text-size: var(--type-sm);
+  --admin-helper-text-size: 0.8125rem;
+  --admin-table-text-size: 0.875rem;
+  font-size: var(--admin-body-text-size);
+  line-height: 1.5;
+}
+
+.admin-main :where(.button, .admin-panel button, .admin-card button, .request-card button, .notifications-card button, input, select, textarea) {
+  font-size: var(--admin-control-text-size);
+}
+
+.admin-main :where(.admin-panel, .admin-card, .request-card, .availability-block-card, .notifications-card) {
+  font-size: var(--admin-body-text-size);
+  line-height: 1.5;
+}
+
+/* Native buttons without a component class still inherit the common action baseline.
+   Card-like selectors keep their intrinsic dimensions through their more specific rules. */
+:where(button:not(.date-button):not(.public-date-button):not(.admin-date-button)) {
+  box-sizing: border-box;
+  min-height: var(--button-height);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.booking-code-submit {
+  min-height: var(--button-height-prominent);
+}
+
+/* Action buttons: 44px standard, 40px compact, 48px prominent. */
+.button,
+.pill-action,
+.text-button,
+.round-button,
+.icon-button,
+.request-action-button,
+.date-modal-close,
+.experience-modal-close,
+.nav-toggle,
+.nav-contact,
+.admin-nav button,
+.admin-nav a,
+.admin-userbox button,
+.calendar-topline button,
+.calendar-month-button,
+.calendar-nav-button,
+.review-detail-close,
+.review-translate-button,
+.review-original-toggle {
+  box-sizing: border-box;
+  min-height: var(--button-height);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.button,
+.pill-action,
+.text-button,
+.request-action-button,
+.nav-contact,
+.admin-nav button,
+.admin-nav a,
+.admin-userbox button {
+  padding-block: 8px;
+}
+
+.small-button,
+.button.small-button {
+  min-height: var(--button-height-compact);
+  padding-block: 7px;
+  font-size: var(--type-sm);
+}
+
+.contact-actions.compact .pill-action {
+  min-height: var(--button-height);
+}
+
+.hero-ctas .button,
+.fast-request-final-actions .button,
+.questionnaire-final-cta {
+  min-height: var(--button-height-prominent);
+}
+
+.round-button,
+.icon-button {
+  width: var(--button-height);
+  min-width: var(--button-height);
+  padding: 0;
+}
+
+.admin-nav button,
+.admin-nav a,
+.admin-userbox button {
+  min-height: var(--button-height);
+}
+
+.mobile-sticky-bar a {
+  min-height: var(--button-height);
+}
+
+/* Form controls share one height, type treatment and corner radius.
+   Checkboxes, radios, range controls and calendar tiles remain specialized. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: var(--type-md);
+  border-radius: var(--radius-control);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select {
+  min-height: var(--control-height);
+}
+
+textarea {
+  line-height: 1.5;
+}
+
+.admin-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.admin-form select,
+.admin-field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.admin-field select,
+.admin-filter-bar input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.admin-filter-bar select {
+  min-height: var(--control-height);
+  border-radius: var(--radius-control);
+}
+
+/* Consistent interaction feedback; component-specific layout and states remain intact. */
+.button,
+.pill-action,
+.text-button,
+.round-button,
+.icon-button,
+.request-action-button,
+.date-modal-close,
+.experience-modal-close,
+.choice-card,
+.questionnaire-choice,
+.date-button,
+.public-date-button,
+.admin-date-button,
+.experience-compact-card,
+.request-leaflet-tile,
+.calendar-month-button,
+.calendar-nav-button {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease);
+}
+
+.button:not(:disabled):active,
+.pill-action:active,
+.text-button:not(:disabled):active,
+.round-button:not(:disabled):active,
+.icon-button:not(:disabled):active,
+.request-action-button:not(:disabled):active,
+.choice-card:active,
+.questionnaire-choice:not(:disabled):active,
+.date-button:not(:disabled):active,
+.public-date-button:not(:disabled):active,
+.admin-date-button:not(:disabled):active,
+.calendar-month-button:not(:disabled):active,
+.calendar-nav-button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* Keep keyboard focus visible and use the same motion policy everywhere. */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid rgba(240, 107, 79, 0.72);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .motion-panel,
+  .motion-backdrop.is-closing .motion-panel,
+  .questionnaire-step {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 32px, var(--max));
+  }
+
+  .section {
+    padding-block: clamp(44px, 8vw, 64px);
+  }
+
+  .compact-section {
+    padding-block: clamp(32px, 6vw, 48px);
+  }
+
+  .admin-main {
+    width: calc(100% - 28px);
+  }
+
+  .admin-header-actions,
+  .modal-actions,
+  .request-actions,
+  .admin-login-actions,
+  .backup-header-actions,
+  .backup-schedule-actions {
+    gap: var(--space-2);
+  }
+}
+
+
+/* Shared tokens for the separately bundled feature surfaces. */
+.notifications-page {
+  gap: var(--space-4);
+}
+
+.notifications-card {
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  border-radius: var(--radius-card);
+  gap: var(--space-4);
+}
+
+.notification-disclosure-body,
+.notification-inbox-list,
+.video-optimizer-actions,
+.video-optimizer-result-grid {
+  gap: var(--space-3);
+}
+
+.notification-disclosure-trigger {
+  min-height: var(--control-height);
+}
+
+.notification-item-actions {
+  gap: var(--space-2);
+}
+
+.notification-inbox-list article {
+  border-radius: var(--radius-control);
+}
+
+.permission-recovery,
+.campaign-preview,
+.preparation-guidance-grid article {
+  border-radius: var(--radius-control);
+}
+
+.preparation-guidance-grid {
+  gap: var(--space-3);
+}
+
+.preparation-guidance-grid article {
+  padding: var(--space-4);
+}
+
+.video-optimizer {
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  border-radius: var(--radius-card);
+  gap: var(--space-4);
+}
+
+.video-optimizer-progress {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  gap: var(--space-3);
+}
+
+.video-optimizer-result-grid {
+  gap: var(--space-4);
+}
+
+.neo-launcher {
+  min-height: var(--button-height-prominent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+
+.neo-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+}
+
+.neo-card-grid {
+  gap: var(--space-3);
+}
