@@ -549,3 +549,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .experience-compact-card, .public-date-button { transition: none!important; }
 }
+
+/* Test preview build trigger: editorial redesign release. */
