@@ -123,14 +123,6 @@ export default function ReviewsPage({ lang = 'it', siteContent, editor, Editable
           <div>
             {Editable ? <Editable as="h2" itemKey="reviews.page.title" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.title} /> : <h2>{copy.title}</h2>}
             {Editable ? <Editable as="p" itemKey="reviews.page.intro" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.intro} /> : (copy.intro ? <p>{copy.intro}</p> : null)}
-            {!loading && ratedReviews.length > 0 && (
-              <aside className="google-reviews-summary reviews-average-summary" aria-label={lang === 'it' ? 'Valutazione media delle recensioni' : 'Average review rating'}>
-                <span className="review-source-badge google">{lang === 'it' ? 'Media' : 'Average'}</span>
-                <span className="stars review-rating-stars" aria-label={averageReviewRatingLabel}>{'★'.repeat(Math.round(averageReviewRating))}</span>
-                <strong>{averageReviewRatingLabel}</strong>
-                <span>{lang === 'it' ? `su ${ratedReviews.length} recensioni` : `from ${ratedReviews.length} reviews`}</span>
-              </aside>
-            )}
           </div>
           <div className="reviews-header-actions">
             <button className="button primary" type="button" onClick={() => {
@@ -142,6 +134,13 @@ export default function ReviewsPage({ lang = 'it', siteContent, editor, Editable
             </button>
             <a className="button secondary reviews-google-review-button" href={GOOGLE_BUSINESS_PROFILE.writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGoogleLink('write_google_review')}>{copy.writeGoogleReview}</a>
             <a className="button secondary reviews-google-review-button reviews-google-maps-button" href={GOOGLE_BUSINESS_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGoogleLink('view_google_maps')}>{copy.viewGoogleMaps}</a>
+            {!loading && ratedReviews.length > 0 && (
+              <aside className="google-reviews-summary reviews-average-summary reviews-average-inline" aria-label={lang === 'it' ? 'Valutazione media delle recensioni' : 'Average review rating'}>
+                <span className="stars review-rating-stars" aria-label={averageReviewRatingLabel}>{'★'.repeat(Math.round(averageReviewRating))}</span>
+                <strong>{averageReviewRatingLabel}</strong>
+                <span>{lang === 'it' ? `(${ratedReviews.length} recensioni)` : `(${ratedReviews.length} reviews)`}</span>
+              </aside>
+            )}
             <ReviewFilters lang={lang} value={filterMode} onChange={selectFilter} />
           </div>
         </div>
