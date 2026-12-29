@@ -2309,7 +2309,7 @@ function FindExperienceModal({ lang, onClose, onRequestExperience }) {
             <h2 id="findExperienceTitle">{text(lang, 'findExperience')}</h2>
             <p>{text(lang, 'findExperienceModalIntro')}</p>
           </div>
-          <button className="date-modal-close" type="button" onClick={onClose} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
+          <button className="date-modal-close homepage-popup-close" type="button" onClick={onClose} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
         </header>
         <main className="find-experience-body">
           {step === 0 && (
@@ -2590,7 +2590,7 @@ function BookingCodeModal({ lang, onClose, siteContent }) {
       <section className={`booking-code-modal motion-panel ${success ? 'has-booking-code-success' : ''}`.trim()} role="dialog" aria-modal="true" aria-labelledby="bookingCodeTitle" onClick={(event) => event.stopPropagation()}>
         <header className="booking-code-header compact-only-close">
           <h2 id="bookingCodeTitle" className="sr-only">{text(lang, 'bookingCodeTitle')}</h2>
-          <button className="date-modal-close" type="button" onClick={onClose} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
+          <button className="date-modal-close homepage-popup-close" type="button" onClick={onClose} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
         </header>
         {success ? (
           <div className="booking-code-success-card celebration" role="status">
@@ -3071,7 +3071,7 @@ function GiftCardPage({ lang, siteContent, onClose }) {
             <span className="kicker">Gift Card</span>
             <h1 id="giftCardFlowTitle">{lang === 'it' ? 'Regala un’esperienza sull’Etna' : 'Gift a Mount Etna experience'}</h1>
           </div>
-          <button className="modal-close-button" type="button" onClick={attemptClose}>{text(lang, 'close')}</button>
+          <button className="modal-close-button homepage-popup-close" type="button" onClick={attemptClose}>{text(lang, 'close')}</button>
         </header>
 
         {!started ? (
@@ -3939,7 +3939,7 @@ function ExperienceAccordion({ lang, fillForm, siteMedia, siteContent, editor })
                 <span className="micro-label details-label">{selectedItems.length ? text(lang, 'scheduledExcursion') : text(lang, 'availableDates')}</span>
                 <h2 id="date-modal-title">{formatDateForMessage(selectedDate, lang)}</h2>
               </div>
-              <button className="date-modal-close" type="button" onClick={() => setDateModalOpen(false)}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={() => setDateModalOpen(false)}>{text(lang, 'close')}</button>
             </div>
             {selectedItems.length ? (
               <div className="date-modal-content fixed-date-content">{selectedItems.map(renderDateModalFixedDetails)}</div>
@@ -3953,7 +3953,7 @@ function ExperienceAccordion({ lang, fillForm, siteMedia, siteContent, editor })
           <article className="experience-modal motion-panel" onClick={(event) => event.stopPropagation()}>
             <div className="experience-modal-header">
               <h2 id="experience-modal-title">{renderedExperience.title}</h2>
-              <button className="experience-modal-close" type="button" onClick={() => setSelectedExperience(null)}>{text(lang, 'close')}</button>
+              <button className="experience-modal-close homepage-popup-close" type="button" onClick={() => setSelectedExperience(null)}>{text(lang, 'close')}</button>
             </div>
             <div className="experience-detail-content">
               <EditableImage mediaKey={experienceMediaKey(renderedExperience.id)} lang={lang} siteMedia={siteMedia} editor={editor} fallbackSrc={renderedExperience.image} fallbackAlt={`${renderedExperience.title} vulcanIQ`} className="experience-modal-image" />
@@ -3979,7 +3979,7 @@ function ExperienceAccordion({ lang, fillForm, siteMedia, siteContent, editor })
           <article className="leaflet-fullscreen-modal motion-panel" onClick={(event) => event.stopPropagation()}>
             <div className="leaflet-fullscreen-header">
               <h2>{renderedLeaflet.label || text(lang, 'openProgram')}</h2>
-              <button className="date-modal-close" type="button" onClick={() => setActiveLeaflet(null)}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={() => setActiveLeaflet(null)}>{text(lang, 'close')}</button>
             </div>
             <MonthlyProgramContent leaflet={renderedLeaflet.leaflet} lang={lang} label={renderedLeaflet.label || text(lang, 'openProgram')} />
           </article>
@@ -5438,7 +5438,7 @@ function ContactForm({ lang, formState, setFormState, siteMedia, siteContent, ed
                 <h2 id="questionnaire-title">{text(lang, 'contactQuestionnaireTitle')}</h2>
                 <p>{progressText}</p>
               </div>
-              <button className="date-modal-close" type="button" onClick={attemptCloseQuestionnaire} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={attemptCloseQuestionnaire} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
             </header>
             <div className="questionnaire-progress" aria-label={progressText} role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressPercent}>
               <span style={{ width: `${progressPercent}%` }} />
@@ -5486,7 +5486,7 @@ function ContactForm({ lang, formState, setFormState, siteMedia, siteContent, ed
                 <h2 id="fixed-options-title">{text(lang, 'fixedExcursionOptionsTitle')}</h2>
                 <p>{text(lang, 'fixedExcursionOptionsIntro')}</p>
               </div>
-              <button className="date-modal-close" type="button" onClick={() => setFixedOptionsOpen(false)}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={() => setFixedOptionsOpen(false)}>{text(lang, 'close')}</button>
             </div>
             <div className="request-options-monthbar" aria-label={text(lang, 'fixedExcursionOptionsTitle')}>
               <button type="button" onClick={() => changeDetailsMonth(-1)} disabled={!canGoPreviousDetailsMonth} aria-label={text(lang, 'previousMonth')}>‹</button>
@@ -5538,7 +5538,7 @@ function ContactForm({ lang, formState, setFormState, siteMedia, siteContent, ed
                 <h2 id="private-options-title">{text(lang, 'privateExcursionOptionsTitle')}</h2>
                 <p>{text(lang, 'privateExcursionOptionsIntro')}</p>
               </div>
-              <button className="date-modal-close" type="button" onClick={() => setPrivateOptionsOpen(false)}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={() => setPrivateOptionsOpen(false)}>{text(lang, 'close')}</button>
             </div>
             {experiences.length ? (
               <div className="request-private-grid">
@@ -5569,7 +5569,7 @@ function ContactForm({ lang, formState, setFormState, siteMedia, siteContent, ed
                 <h2 id="request-fixed-detail-title">{fixedExcursionTitle(renderedFixedExcursionDetails, lang)}</h2>
                 <p>{fixedExcursionLabel(renderedFixedExcursionDetails, lang)}</p>
               </div>
-              <button className="date-modal-close" type="button" onClick={() => setSelectedFixedExcursionDetails(null)}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={() => setSelectedFixedExcursionDetails(null)}>{text(lang, 'close')}</button>
             </div>
             <div className="date-modal-content fixed-date-content">
               <article className="date-modal-fixed-card request-fixed-detail-card">
@@ -5596,7 +5596,7 @@ function ContactForm({ lang, formState, setFormState, siteMedia, siteContent, ed
           <article className="experience-modal request-private-detail-modal motion-panel" onClick={(event) => event.stopPropagation()}>
             <div className="experience-modal-header">
               <h2 id="request-private-detail-title">{renderedPrivateExperience.title}</h2>
-              <button className="experience-modal-close" type="button" onClick={() => setSelectedPrivateExperience(null)}>{text(lang, 'close')}</button>
+              <button className="experience-modal-close homepage-popup-close" type="button" onClick={() => setSelectedPrivateExperience(null)}>{text(lang, 'close')}</button>
             </div>
             <div className="experience-detail-content">
               <EditableImage mediaKey={experienceMediaKey(renderedPrivateExperience.id)} lang={lang} siteMedia={siteMedia} editor={editor} fallbackSrc={renderedPrivateExperience.image} fallbackAlt={`${renderedPrivateExperience.title} vulcanIQ`} className="experience-modal-image" />
@@ -5621,7 +5621,7 @@ function ContactForm({ lang, formState, setFormState, siteMedia, siteContent, ed
           <article className="leaflet-fullscreen-modal motion-panel" onClick={(event) => event.stopPropagation()}>
             <div className="leaflet-fullscreen-header">
               <h2>{renderedRequestLeaflet.label || text(lang, 'openProgram')}</h2>
-              <button className="date-modal-close" type="button" onClick={() => setActiveLeaflet(null)}>{text(lang, 'close')}</button>
+              <button className="date-modal-close homepage-popup-close" type="button" onClick={() => setActiveLeaflet(null)}>{text(lang, 'close')}</button>
             </div>
             <MonthlyProgramContent leaflet={renderedRequestLeaflet.leaflet} lang={lang} label={renderedRequestLeaflet.label || text(lang, 'openProgram')} />
             {renderedRequestLeaflet.fixedExcursion && <button className="request-action-button request-action-button-primary" type="button" onClick={() => { updateFixedExcursion(renderedRequestLeaflet.fixedExcursion.id); setActiveLeaflet(null); setFixedOptionsOpen(false); }}>{text(lang, 'useThisOptionInRequest')}</button>}
