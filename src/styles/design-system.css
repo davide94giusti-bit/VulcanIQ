@@ -380,3 +380,80 @@ textarea {
     gap: var(--space-2);
   }
 }
+
+
+/* Shared tokens for the separately bundled feature surfaces. */
+.notifications-page {
+  gap: var(--space-4);
+}
+
+.notifications-card {
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  border-radius: var(--radius-card);
+  gap: var(--space-4);
+}
+
+.notification-disclosure-body,
+.notification-inbox-list,
+.video-optimizer-actions,
+.video-optimizer-result-grid {
+  gap: var(--space-3);
+}
+
+.notification-disclosure-trigger {
+  min-height: var(--control-height);
+}
+
+.notification-item-actions {
+  gap: var(--space-2);
+}
+
+.notification-inbox-list article {
+  border-radius: var(--radius-control);
+}
+
+.permission-recovery,
+.campaign-preview,
+.preparation-guidance-grid article {
+  border-radius: var(--radius-control);
+}
+
+.preparation-guidance-grid {
+  gap: var(--space-3);
+}
+
+.preparation-guidance-grid article {
+  padding: var(--space-4);
+}
+
+.video-optimizer {
+  padding: clamp(var(--space-4), 2vw, var(--space-6));
+  border-radius: var(--radius-card);
+  gap: var(--space-4);
+}
+
+.video-optimizer-progress {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  gap: var(--space-3);
+}
+
+.video-optimizer-result-grid {
+  gap: var(--space-4);
+}
+
+.neo-launcher {
+  min-height: var(--button-height-prominent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+
+.neo-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+}
+
+.neo-card-grid {
+  gap: var(--space-3);
+}
