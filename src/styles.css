@@ -15495,3 +15495,49 @@ section#reviews.compact-section,
 .finance-reconciliation-item { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .9rem; border: 1px solid var(--admin-border, rgba(16,27,45,.14)); border-radius: 14px; background: rgba(255,255,255,.7); }
 .finance-reconciliation-item p { margin: .25rem 0 0; }
 @media (max-width: 680px) { .finance-reconciliation-item { align-items: stretch; flex-direction: column; } }
+
+
+/* Reviews toolbar: keep every action and the rating summary on one shared height. */
+.redesigned-reviews-panel .reviews-header-actions > .button,
+.redesigned-reviews-panel .reviews-header-actions > .reviews-average-inline,
+.redesigned-reviews-panel .reviews-header-actions > .review-filter-dropdown .review-filter-trigger {
+  height: 56px !important;
+  min-height: 56px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.15 !important;
+}
+
+.redesigned-reviews-panel .reviews-header-actions > .reviews-average-inline {
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  white-space: nowrap !important;
+}
+
+.redesigned-reviews-panel .reviews-header-actions > .review-filter-dropdown {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.redesigned-reviews-panel .reviews-header-actions > .review-filter-dropdown .review-filter-trigger {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 760px) {
+  .redesigned-reviews-panel .reviews-header-actions > .button,
+  .redesigned-reviews-panel .reviews-header-actions > .reviews-average-inline,
+  .redesigned-reviews-panel .reviews-header-actions > .review-filter-dropdown,
+  .redesigned-reviews-panel .reviews-header-actions > .review-filter-dropdown .review-filter-trigger {
+    width: 100% !important;
+  }
+
+  .redesigned-reviews-panel .reviews-header-actions > .reviews-average-inline {
+    justify-content: center !important;
+  }
+}
