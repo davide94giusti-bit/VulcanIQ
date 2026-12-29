@@ -559,3 +559,26 @@ textarea {
     scroll-behavior: auto;
   }
 }
+
+
+/* One reliable placement rule for every public homepage popup close action. */
+.homepage-popup-close {
+  position: fixed !important;
+  z-index: 10050 !important;
+  inset: auto auto max(18px, env(safe-area-inset-bottom)) 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(calc(100vw - 64px), 520px) !important;
+  min-height: 56px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 24px rgba(13, 22, 38, 0.12) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-popup-close { transition: none !important; }
+}
