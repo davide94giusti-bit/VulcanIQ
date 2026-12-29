@@ -48,6 +48,7 @@ import DomainErrorBoundary from './app/DomainErrorBoundary.jsx';
 import './styles.css';
 import './styles/admin-system.css';
 import './styles/analytics-consolidated.css';
+import './styles/experience-system.css';
 
 const PHONE_DISPLAY = '+39 334 929 8246';
 const PHONE_WA = '393349298246';
