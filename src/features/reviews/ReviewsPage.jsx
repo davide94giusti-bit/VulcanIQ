@@ -44,13 +44,16 @@ export default function ReviewsPage({ lang = 'it', siteContent, editor, Editable
   }, []);
 
   const sortedCards = useMemo(() => filterAndSortReviews(loading ? [] : reviews, filterMode), [reviews, loading, filterMode]);
-  const rawGoogleSummaryRating = googleSummary?.averageRating;
-  const googleSummaryRating = rawGoogleSummaryRating === null || rawGoogleSummaryRating === undefined
-    ? Number.NaN
-    : Number(rawGoogleSummaryRating);
-  const googleSummaryRatingLabel = Number.isFinite(googleSummaryRating)
-    ? `${googleSummaryRating.toFixed(1)}/5`
-    : copy.ratingUnavailable;
+  const ratedReviews = reviews.filter((review) => {
+    const rating = Number(review.rating);
+    return Number.isFinite(rating) && rating >= 1 && rating <= 5;
+  });
+  const averageReviewRating = ratedReviews.length
+    ? ratedReviews.reduce((total, review) => total + Number(review.rating), 0) / ratedReviews.length
+    : null;
+  const averageReviewRatingLabel = averageReviewRating === null
+    ? copy.ratingUnavailable
+    : `${averageReviewRating.toFixed(1)}/5`;
 
   function selectFilter(nextFilter) {
     setFilterMode(nextFilter);
@@ -120,12 +123,12 @@ export default function ReviewsPage({ lang = 'it', siteContent, editor, Editable
           <div>
             {Editable ? <Editable as="h2" itemKey="reviews.page.title" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.title} /> : <h2>{copy.title}</h2>}
             {Editable ? <Editable as="p" itemKey="reviews.page.intro" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.intro} /> : (copy.intro ? <p>{copy.intro}</p> : null)}
-            {googleSummary?.available && (
-              <aside className="google-reviews-summary" aria-label={copy.googleSummaryLabel}>
-                <span className="review-source-badge google">Google</span>
-                {Number.isFinite(googleSummaryRating) && <span className="stars review-rating-stars" aria-label={googleSummaryRatingLabel}>{'★'.repeat(Math.round(googleSummaryRating))}</span>}
-                <strong>{googleSummaryRatingLabel}</strong>
-                <span>{copy.googleReviewCount(googleSummary.totalReviewCount)}</span>
+            {!loading && ratedReviews.length > 0 && (
+              <aside className="google-reviews-summary reviews-average-summary" aria-label={lang === 'it' ? 'Valutazione media delle recensioni' : 'Average review rating'}>
+                <span className="review-source-badge google">{lang === 'it' ? 'Media' : 'Average'}</span>
+                <span className="stars review-rating-stars" aria-label={averageReviewRatingLabel}>{'★'.repeat(Math.round(averageReviewRating))}</span>
+                <strong>{averageReviewRatingLabel}</strong>
+                <span>{lang === 'it' ? `su ${ratedReviews.length} recensioni` : `from ${ratedReviews.length} reviews`}</span>
               </aside>
             )}
           </div>
