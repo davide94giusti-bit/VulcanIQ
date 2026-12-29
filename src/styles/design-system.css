@@ -561,17 +561,40 @@ textarea {
 }
 
 
-/* Shared close action: anchored to the popup panel, never the viewport. */
+/* Every public popup uses the popup panel as the close action's containing block. */
 .find-experience-modal,
 .booking-code-modal,
-.gift-card-flow-modal {
+.gift-card-flow-modal,
+.date-modal,
+.experience-modal,
+.leaflet-fullscreen-modal,
+.questionnaire-modal,
+.partnership-detail-modal,
+.legal-modal-panel,
+.support-contact-modal,
+.contact-attribution-modal {
   position: relative !important;
   padding-bottom: max(104px, calc(88px + env(safe-area-inset-bottom))) !important;
 }
 
+/* Header rows remain in normal flow; close actions are positioned against the modal panel. */
+.find-experience-header,
+.booking-code-header,
+.gift-card-flow-header,
+.date-modal-header,
+.experience-modal-header,
+.leaflet-fullscreen-header,
+.questionnaire-header,
+.partnership-modal-header,
+.legal-modal-header,
+.support-contact-header,
+.contact-attribution-header {
+  position: static !important;
+}
+
 .homepage-popup-close {
   position: absolute !important;
-  z-index: 5 !important;
+  z-index: 20 !important;
   top: auto !important;
   right: auto !important;
   bottom: max(20px, env(safe-area-inset-bottom)) !important;

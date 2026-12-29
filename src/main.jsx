@@ -2708,7 +2708,7 @@ function SupportContactModal({ lang, onClose, siteContent }) {
           <div>
             <h2 id="supportContactTitle">{text(lang, 'bookingCodeNeedHelp')}</h2>
           </div>
-          <button className="date-modal-close support-contact-top-close" type="button" onClick={onClose} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
+          <button className="date-modal-close support-contact-top-close homepage-popup-close" type="button" onClick={onClose} aria-label={text(lang, 'close')}>{text(lang, 'close')}</button>
         </header>
         <aside className="booking-code-support-card support-contact-card">
           <ContactActions lang={lang} contextMessage={supportMessage} location="hero_contact_support" siteContent={siteContent} />
@@ -4451,7 +4451,7 @@ function PartnershipsPage({ lang, siteContent, editor }) {
               <div>
                 <h2 id="partnershipModalTitle">{selectedItem.name}</h2>
               </div>
-              <button className="modal-close-button" type="button" onClick={() => setSelectedItem(null)}>{text(lang, 'close')}</button>
+              <button className="modal-close-button homepage-popup-close" type="button" onClick={() => setSelectedItem(null)}>{text(lang, 'close')}</button>
             </div>
             <FormattedText textValue={localizedPartnershipDescription(selectedItem, lang)} className="formatted-text partnership-formatted-description" />
             <div className="partnership-modal-actions">
@@ -5939,7 +5939,7 @@ function Footer({ lang, siteContent, editor }) {
           <article className="legal-modal-panel motion-panel" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" onClick={(event) => event.stopPropagation()}>
             <div className="legal-modal-header">
               <span>{adminCopy(lang, 'Documento legale', 'Legal document')}</span>
-              <button className="modal-close-button" type="button" onClick={() => setLegalModalPage(null)}>{text(lang, 'close')}</button>
+              <button className="modal-close-button homepage-popup-close" type="button" onClick={() => setLegalModalPage(null)}>{text(lang, 'close')}</button>
             </div>
             <LegalPage lang={lang} page={legalModalPage} siteContent={siteContent} modal />
           </article>
