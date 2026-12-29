@@ -631,3 +631,51 @@ textarea {
   width: min(calc(100% - 48px), 520px) !important;
   min-height: 56px !important;
 }
+
+
+/* Fast Request: keep the close action reachable on short mobile viewports.
+   The modal remains scrollable; the sticky footer shares the same bottom inset
+   as the other homepage popup close buttons. */
+@media (max-width: 860px) {
+  .fast-request-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .fast-request-modal > .fast-request-bottom-close {
+    position: sticky !important;
+    bottom: var(--homepage-popup-close-bottom) !important;
+    z-index: 50 !important;
+    align-self: stretch !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 18px 0 0 !important;
+    padding: 12px 0 0 !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0.97) 18px,
+      rgba(255, 255, 255, 0.97)
+    ) !important;
+  }
+
+  .fast-request-modal > .fast-request-bottom-close > .button {
+    width: 100% !important;
+    min-height: 56px !important;
+    border-radius: 999px !important;
+  }
+}
