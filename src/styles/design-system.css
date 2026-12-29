@@ -561,13 +561,23 @@ textarea {
 }
 
 
-/* One reliable placement rule for every public homepage popup close action. */
+/* Shared close action: anchored to the popup panel, never the viewport. */
+.find-experience-modal,
+.booking-code-modal,
+.gift-card-flow-modal {
+  position: relative !important;
+  padding-bottom: max(104px, calc(88px + env(safe-area-inset-bottom))) !important;
+}
+
 .homepage-popup-close {
-  position: fixed !important;
-  z-index: 10050 !important;
-  inset: auto auto max(18px, env(safe-area-inset-bottom)) 50% !important;
+  position: absolute !important;
+  z-index: 5 !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  left: 50% !important;
   transform: translateX(-50%) !important;
-  width: min(calc(100vw - 64px), 520px) !important;
+  width: min(calc(100% - 48px), 520px) !important;
   min-height: 56px !important;
   display: inline-flex !important;
   align-items: center !important;
