@@ -15541,3 +15541,10 @@ section#reviews.compact-section,
     justify-content: center !important;
   }
 }
+
+
+/* Remove the legacy bottom margin that lifts the reviews filter above its toolbar row. */
+.redesigned-reviews-panel .reviews-header-actions > .review-filter-dropdown {
+  margin: 0 !important;
+  align-self: center !important;
+}
