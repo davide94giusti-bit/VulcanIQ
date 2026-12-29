@@ -120,6 +120,14 @@ export default function ReviewsPage({ lang = 'it', siteContent, editor, Editable
           <div>
             {Editable ? <Editable as="h2" itemKey="reviews.page.title" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.title} /> : <h2>{copy.title}</h2>}
             {Editable ? <Editable as="p" itemKey="reviews.page.intro" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.intro} /> : (copy.intro ? <p>{copy.intro}</p> : null)}
+            {googleSummary?.available && (
+              <aside className="google-reviews-summary" aria-label={copy.googleSummaryLabel}>
+                <span className="review-source-badge google">Google</span>
+                {Number.isFinite(googleSummaryRating) && <span className="stars review-rating-stars" aria-label={googleSummaryRatingLabel}>{'★'.repeat(Math.round(googleSummaryRating))}</span>}
+                <strong>{googleSummaryRatingLabel}</strong>
+                <span>{copy.googleReviewCount(googleSummary.totalReviewCount)}</span>
+              </aside>
+            )}
           </div>
           <div className="reviews-header-actions">
             <button className="button primary" type="button" onClick={() => {
@@ -130,19 +138,10 @@ export default function ReviewsPage({ lang = 'it', siteContent, editor, Editable
               {Editable ? <Editable itemKey="reviews.publish_button" lang={lang} siteContent={siteContent} editor={editor} fallback={copy.publish} /> : copy.publish}
             </button>
             <a className="button secondary reviews-google-review-button" href={GOOGLE_BUSINESS_PROFILE.writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGoogleLink('write_google_review')}>{copy.writeGoogleReview}</a>
-            <a className="reviews-google-maps-link" href={GOOGLE_BUSINESS_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGoogleLink('view_google_maps')}>{copy.viewGoogleMaps}</a>
+            <a className="button secondary reviews-google-review-button reviews-google-maps-button" href={GOOGLE_BUSINESS_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGoogleLink('view_google_maps')}>{copy.viewGoogleMaps}</a>
             <ReviewFilters lang={lang} value={filterMode} onChange={selectFilter} />
           </div>
         </div>
-
-        {googleSummary?.available && (
-          <aside className="google-reviews-summary" aria-label={copy.googleSummaryLabel}>
-            <span className="review-source-badge google">Google</span>
-            {Number.isFinite(googleSummaryRating) && <span className="stars review-rating-stars" aria-label={googleSummaryRatingLabel}>{'★'.repeat(Math.round(googleSummaryRating))}</span>}
-            <strong>{googleSummaryRatingLabel}</strong>
-            <span>{copy.googleReviewCount(googleSummary.totalReviewCount)}</span>
-          </aside>
-        )}
 
         <div className="reviews-grid-public balanced-reviews-grid compact-reviews-grid">
           {!loading && sortedCards.length === 0 && (
