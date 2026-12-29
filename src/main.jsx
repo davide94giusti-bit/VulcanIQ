@@ -3377,8 +3377,8 @@ function FastRequestModal({ lang, siteContent, onClose, sourceSection = 'sticky_
   }
 
   return createPortal((
-    <div className="modal-backdrop fast-request-backdrop" role="dialog" aria-modal="true" aria-labelledby="fastRequestTitle">
-      <section className="admin-modal fast-request-modal" ref={fastRequestModalRef}>
+    <div className="modal-backdrop fast-request-backdrop motion-backdrop" role="dialog" aria-modal="true" aria-labelledby="fastRequestTitle">
+      <section className="admin-modal fast-request-modal motion-panel" ref={fastRequestModalRef}>
         <header className="admin-modal-header">
           <div><span className="kicker">{lang === 'it' ? 'Richiesta rapida' : 'Fast request'}</span><h2 id="fastRequestTitle">{lang === 'it' ? 'Verifica disponibilità in pochi passaggi' : 'Check availability in a few steps'}</h2></div>
           <button className="modal-close-button" type="button" onClick={handleClose}>{text(lang, 'close')}</button>

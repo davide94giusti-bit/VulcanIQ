@@ -457,3 +457,44 @@ textarea {
 .neo-card-grid {
   gap: var(--space-3);
 }
+
+
+/* Requested refinements: partnership hierarchy, modal headers and gentle entrance. */
+.partnership-card-copy .partnership-teaser,
+.partnership-formatted-description {
+  font-weight: 450;
+}
+
+.partnership-card-copy > strong {
+  font-weight: 800;
+}
+
+.fast-request-modal .admin-modal-header .kicker,
+.gift-card-flow-header .kicker {
+  display: none;
+}
+
+.modal-close-button {
+  min-height: 40px;
+  min-width: 0;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 0 2px 8px rgba(13, 22, 38, 0.05);
+}
+
+.modal-close-button:hover,
+.modal-close-button:focus-visible {
+  background: #fff;
+  border-color: rgba(13, 22, 38, 0.22);
+}
+
+@media (max-width: 680px) {
+  .modal-close-button {
+    min-height: 38px;
+    padding-inline: 14px;
+    font-size: 0.84rem;
+  }
+}
