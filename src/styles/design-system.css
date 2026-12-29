@@ -507,3 +507,55 @@ textarea {
 @keyframes fastRequestBackdropEnter { from { opacity:0; } to { opacity:1; } }
 @keyframes fastRequestPanelEnter { from { opacity:0; transform:translate3d(0,16px,0) scale(.985); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .fast-request-backdrop, .fast-request-backdrop .fast-request-modal { animation:none !important; } }
+
+
+/* Public homepage popups: consistent, centered bottom close action. */
+.find-experience-modal,
+.booking-code-modal,
+.gift-card-flow-modal,
+.date-modal,
+.experience-modal,
+.partnership-detail-modal,
+.legal-modal-panel,
+.contact-attribution-modal {
+  position: relative;
+  padding-bottom: 82px !important;
+}
+
+.find-experience-modal > .date-modal-close,
+.booking-code-modal > .date-modal-close,
+.gift-card-flow-modal > .modal-close-button,
+.date-modal > .date-modal-close,
+.experience-modal > .experience-modal-close,
+.partnership-detail-modal > .partnership-modal-header > .modal-close-button,
+.legal-modal-panel > .legal-modal-header > .modal-close-button,
+.contact-attribution-modal > .modal-close-button {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: 22px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(100% - 48px, 520px) !important;
+  min-height: 54px !important;
+  padding: 0 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .find-experience-modal,
+  .booking-code-modal,
+  .gift-card-flow-modal,
+  .date-modal,
+  .experience-modal,
+  .partnership-detail-modal,
+  .legal-modal-panel,
+  .contact-attribution-modal {
+    scroll-behavior: auto;
+  }
+}
