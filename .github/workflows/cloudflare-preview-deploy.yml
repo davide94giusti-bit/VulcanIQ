@@ -2,6 +2,9 @@ name: Cloudflare Pages preview deploy
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/ui-premium-adventure-test-20261229
 
 permissions:
   contents: read
